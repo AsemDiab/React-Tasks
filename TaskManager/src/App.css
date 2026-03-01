@@ -1,42 +1,231 @@
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
+*{
+    --card-background:#1D293D;
+    --secondary-background:#172032;
+    --input-background:#334155;
+    --background:#0F172A;
+    --primary-text:#f8f8f8;
+    --primary-button:#3B82F6;
+    --border:#334155b5;
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--background);
+    width: 100vw;
+    height: 100vh;
+
+    padding: 50px 20px 100px;
+ 
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
-}
-
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.form{
+    width: 100%;
+    /* height: 200px; */
+    background: var(--secondary-background);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 25px;
+    padding: 32px 24px  ;
+    padding-bottom: 0px;
+    color:var(--primary-text);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
+#taskInput{
+    width: 100%;
+    height: 40px;
+    border-radius: 25px;
+    background: var(--input-background);
+    font-size: 24px;
+    padding-left: 12px;
+    position: relative;
+    color: var(--primary-text);
+    border: none;
+    flex-grow: 1;
 }
 
-.card {
-  padding: 2em;
+#taskInput::placeholder{
+    color: rgba(128, 128, 128, 0.54);
+    font-weight: 100;
+    font-style: italic;
+    font-size: 24px;
+    opacity: 1;
 }
 
-.read-the-docs {
-  color: #888;
+
+
+.form #submitButton
+{
+    background: var(--primary-button);
+    color: var(--primary-text);
+    border: none;
+    width: 50%;
+    height: 40px;
+    border-radius: 25px;
+    font-size: 18px;
+    text-align: center;
+
+}
+
+.mutedMessage{
+    color:rgba(128, 128, 128, 0.54);
+    font-weight: 100;
+    font-style: italic;
+}
+.container{
+    width: 100%;
+    max-width: 640px;
+    height: auto;
+    background: var(--secondary-background);
+    border-radius: 15px;
+    padding: 20px;
+    
+}
+
+
+
+.TasksContainer{
+padding: 12px;
+overflow-y: auto;
+    max-height: 50vh;
+
+
+
+}
+
+.ListHeader{
+
+    color:var(--primary-text);
+    flex-grow: 1;
+    
+}
+.head{
+        border-bottom: 1px var(--border) solid;
+        display: flex;
+        flex-direction: row;
+        align-items: end;
+        padding-bottom: 8px;
+
+
+}
+#clearCompletedBtn ,#clearAllBtn{
+    padding: 12px;
+    padding-bottom: 0;
+    font-size:smaller;
+    background:transparent;
+    color: var(--primary-text);
+    border: 0;
+    /* border-radius: 12px; */
+    margin-bottom: 2px;
+    cursor: pointer;
+
+}
+#clearCompletedBtn:hover{
+    color: var(--primary-button);
+    border-bottom: 1px var(--primary-button) solid;
+}
+
+#clearAllBtn:hover{
+    color: red;
+    border-bottom: 1px red solid;
+}
+
+.TaskList{
+    width: 90%;
+    list-style: none;
+    list-style-type: none;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    
+    padding:  0px 10px;
+    padding-top:5px ;
+    margin-left: 10%;
+    gap: 8px;
+
+
+
+    
+}
+
+
+.inputField{
+    display: flex;
+    flex-direction: row;
+    gap:12px;
+    width: 90%;
+    max-width: 512px;
+    justify-content: flex-start;
+}
+
+.inputField label{
+    text-align: center;
+    vertical-align: middle;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+}
+.TaskCard{
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--card-background);
+    border: var(--border);
+    padding: 8px;
+    gap: 8px;
+    border-radius: 8px;
+    z-index: 5;
+    position: relative;
+
+}
+.scalingHover:hover{
+    position: relative;
+    transform: scale(1.05) ;
+    transition-duration: 0.4s;
+    
+}
+
+.TaskCard p{
+    flex-grow: 1;
+    font-size: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    text-wrap:wrap;
+    color: var(--primary-text);
+    max-width: 80%;
+
+
+}
+.deleteButton{
+    width: 24px;
+    height: 24px;
+    background-color: transparent;
+    border: 0;
+    background-image: url('./delete.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    color:red
+}
+
+
+.done{
+    text-decoration: line-through;
+}
+
+.expandButton{
+    font-size: smaller;
+    color: var(--primary-button);
+    cursor: pointer;
+    margin-left: 8px;
 }
