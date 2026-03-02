@@ -97,8 +97,8 @@ export default function GamePad() {
     console.log(checkWinner(move, newBoard));
     if (checkWinner(move, newBoard)) {
       setGameState(turns % 2 ? 'O wins' : 'X wins');
-      if (turns % 2) setScores({ ...scores, X: scores.X + 1 });
-      else setScores({ ...scores, X: scores.O + 1 });
+      if (turns % 2) setScores({ ...scores, O: scores.O + 1 });
+      else setScores({ ...scores, X: scores.X + 1 });
     } else {
       incrementTurn();
     }

@@ -1,6 +1,6 @@
 import type { CellProp } from '../global/types';
 
-export default function Cell({ row, col, symbol, isWinning, ref, makeMove }: CellProp) {
+export default function Cell({ row, col, symbol, isWinning, makeMove }: CellProp) {
   return (
     <div
       className={
@@ -15,7 +15,6 @@ export default function Cell({ row, col, symbol, isWinning, ref, makeMove }: Cel
       onClick={() => {
         makeMove(row, col);
       }}
-      ref={ref}
     ></div>
   );
 }

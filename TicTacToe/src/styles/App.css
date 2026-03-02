@@ -1,286 +1,261 @@
-*{
-    --card-background:#1D293D;
-    --secondary-background:#172032;
-    --input-background:#334155;
-    --background:#0F172A;
-    --primary-text:#f8f8f8;
-    --primary-button:#3B82F6;
-    --border:#334155b5;
-    padding: 0;
-    margin: 0;
-    box-sizing: border-box;
-    color: var(--primary-text);
+* {
+  --card-background: #1d293d;
+  --secondary-background: #172032;
+  --input-background: #334155;
+  --background: #0f172a;
+  --primary-text: #f8f8f8;
+  --primary-button: #3b82f6;
+  --border: #334155b5;
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  color: var(--primary-text);
 
+  --glow-color: #00c3ff;
+  --glow-spread-color: #4d0199;
 
-    --glow-color: #00c3ff;
-    --glow-spread-color: #4d0199;
+  --glow-color-x: #00c3ff;
+  --glow-spread-color-x: #4d0199;
 
-    --glow-color-x: #00c3ff;
-    --glow-spread-color-x: #4d0199;
-
-    --glow-color-o: #ff00c8;
-    --glow-spread-color-o: #ff4d9e;
-
- 
-
+  --glow-color-o: #ff00c8;
+  --glow-spread-color-o: #ff4d9e;
 }
-body{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-color: var(--background);
-    width: 100vw;
-    height: 100vh;
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--background);
+  width: 100vw;
+  height: 100vh;
 
-    padding: 50px 20px 100px;
- 
+  padding: 50px 20px 100px;
 }
 
-.gamePad{
-     width: 100%;
-    max-width: 640px;
-    height: auto;
-    background: var(--secondary-background);
-    border-radius: 15px;
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 20px;
+.gamePad {
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+  background: var(--secondary-background);
+  border-radius: 15px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
 }
 
-.gamePad .grid{
-    position: relative;
-    width: 100%;
-    max-width: 400px;
-    max-height: 400px;
-    aspect-ratio: 1/1;
+.gamePad .grid {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  max-height: 400px;
+  aspect-ratio: 1/1;
 
-    background: var(--card-background);
-    border-radius: 10px;
-    margin-bottom: 20px;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0px;
+  background: var(--card-background);
+  border-radius: 10px;
+  margin-bottom: 20px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0px;
 
-    align-items: center;
-    justify-content: center;
-    padding: 30px;
-
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
 }
-.cell{
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1/1;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    cursor: pointer;
-    background: var(--input-background);
-    border: 1px solid var(--card-background);
-    position: relative;
-  
+.cell {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1/1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  background: var(--input-background);
+  border: 1px solid var(--card-background);
+  position: relative;
 }
 
-
-
-
-.playersBar{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-    max-width: 400px;
-    margin-bottom: 20px;
+.playersBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 400px;
+  margin-bottom: 20px;
 }
-.player{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 5px;
+.player {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
 }
 
-.x_cell::after{
-    width: 100%;
-    height: 10px;
-    background: var(--glow-color-x);
-         box-shadow:
+.x_cell::after {
+  width: 100%;
+  height: 10px;
+  background: var(--glow-color-x);
+  box-shadow:
     0 0 10px var(--glow-color),
-    /* 0 0 30px var(--glow-spread-color), */
-    inset 0 0 15px var(--glow-color);
-       
+    /* 0 0 30px var(--glow-spread-color), */ inset 0 0 15px var(--glow-color);
 
-    content: "";
-    transform: rotate(45deg);
-    position: absolute;
-    border-radius: 5px;
-
-
+  content: '';
+  transform: rotate(45deg);
+  position: absolute;
+  border-radius: 5px;
 }
 
-.x_cell::before{
-    width: 100%;
-    height: 10px;
-    background: #00c3ff;
-    /* var(--primary-text); */
-    content: "";
-    transform: rotate(-45deg);
-    position: absolute;
-    border-radius: 5px;
-         box-shadow:
+.x_cell::before {
+  width: 100%;
+  height: 10px;
+  background: #00c3ff;
+  /* var(--primary-text); */
+  content: '';
+  transform: rotate(-45deg);
+  position: absolute;
+  border-radius: 5px;
+  box-shadow:
     0 0 10px var(--glow-color-x),
-    /* 0 0 30px var(--glow-spread-color-x), */
-    inset 0 0 15px var(--glow-color-x);
-    
-
+    /* 0 0 30px var(--glow-spread-color-x), */ inset 0 0 15px var(--glow-color-x);
 }
 
-.o_cell::after{
-    width: 60%;
-    height: 60%;
-    border-radius: 50%;
-    border: 10px solid var(--primary-text);
-    content: "";
-    box-shadow:
+.o_cell::after {
+  width: 60%;
+  height: 60%;
+  border-radius: 50%;
+  border: 10px solid var(--primary-text);
+  content: '';
+  box-shadow:
     0 0 10px var(--glow-color-o),
     inset 0 0 15px var(--glow-color-o);
-
 }
 
-#padTitle{
-    font-size: 2.5rem;
+#padTitle {
+  font-size: 2.5rem;
 }
 
-#blocker{
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    background: #1D293Da0;
-    z-index: 10;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+#blocker {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #1d293d2a;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
-#resetButton{
-    padding: 10px 20px;
-    background: var(--primary-button);
-    border: none;
-    border-radius: 5px;
-    color: var(--primary-text);
-    font-size: 1.2rem;
-    cursor: pointer;
+#resetButton {
+  padding: 10px 20px;
+  background: var(--primary-button);
+  border: none;
+  border-radius: 5px;
+  color: var(--primary-text);
+  font-size: 1.2rem;
+  cursor: pointer;
 }
 
-.winning_cell{
-    background: #16a34a;
+.winning_cell {
+  background: #16a34a;
 }
 
-#storke-line{
-    --left:0;
-    --top:0;
-    --width:0;
-    --angle:0deg;
-    position: absolute;
-    /* width: 80%; */
-    height: 10px;
-    background: #f8f8ff;
-     box-shadow:
+#storke-line {
+  --left: 0;
+  --top: 0;
+  --width: 0;
+  --angle: 0deg;
+  position: absolute;
+  /* width: 80%; */
+  height: 10px;
+  background: #f8f8ff;
+  box-shadow:
     0 0 10px #f5fffa,
     inset 0 0 15px #f0fff0;
 
-    content: "";
-    z-index: 5;
-    display: flex;
-    border-radius: 5px;
-    left: var(--left);
-    top: var(--top);
-    width: var(--width);
-    transform: rotateZ(var(--angle));
-} 
-
-
-
-
-.editButton{
- width: 18px;
-    height: 18px;
-    background: url('edit1.png') no-repeat center center;
-    background-size: contain;
-    border: none;
-    cursor: pointer;
+  content: '';
+  z-index: 5;
+  display: flex;
+  border-radius: 5px;
+  left: var(--left);
+  top: var(--top);
+  width: var(--width);
+  transform: rotateZ(var(--angle));
 }
 
-.editButton:hover{
-    filter: brightness(1.2);
-
+.editButton {
+  width: 18px;
+  height: 18px;
+  background: url('edit1.png') no-repeat center center;
+  background-size: contain;
+  border: none;
+  cursor: pointer;
 }
 
-.player h2{
-    display: flex;
-    align-items: center;
-    gap: 10px;
+.editButton:hover {
+  filter: brightness(1.2);
+}
+
+.player h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 @media (min-width: 600px) {
-    .cell:hover&&:not(.x_cell):not(.o_cell){
+  .cell:hover&&:not(.x_cell):not(.o_cell) {
     background: var(--border);
-}
-}
-
-.playerForm{
-    position: absolute;
-    background: var(--secondary-background);
-    padding: 20px;
-    border-radius: 10px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    z-index: 15;
-    top: 50%;
-    left:40%
+  }
 }
 
-.playerForm input{
-    padding: 10px;
-    border: none;
-    border-radius: 5px;
-    background: var(--input-background);
-    color: var(--primary-text);
-    
+.playerForm {
+  position: absolute;
+  background: var(--secondary-background);
+  padding: 20px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 15;
+  top: 50%;
+  left: 40%;
 }
 
-.saveButton{
-    padding: 10px;
-    border: none;
-    border-radius: 5px;
-    width: 40%;
-    background: var(--primary-button);
-    color: var(--primary-text);
-    cursor: pointer;
+.playerForm input {
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  background: var(--input-background);
+  color: var(--primary-text);
 }
 
-
-.formButtons{
-    display: flex;
-    justify-content: space-between;
-    
+.saveButton {
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  width: 40%;
+  background: var(--primary-button);
+  color: var(--primary-text);
+  cursor: pointer;
 }
 
-.formButtons button:hover{
-    filter: brightness(1.2);
+.formButtons {
+  display: flex;
+  justify-content: space-between;
 }
 
-.cancelButton{
-    background: transparent;
-    color: var(--primary-text);
-    border: 2px solid var(--input-background);
-    padding: 10px;
-    border-radius: 5px;
-    width: 40%;
-    cursor: pointer;
+.formButtons button:hover {
+  filter: brightness(1.2);
 }
 
-.cancelButton:hover{
-    background: var(--input-background);
-    border-color: var(--primary-button);
+.cancelButton {
+  background: transparent;
+  color: var(--primary-text);
+  border: 2px solid var(--input-background);
+  padding: 10px;
+  border-radius: 5px;
+  width: 40%;
+  cursor: pointer;
+}
+
+.cancelButton:hover {
+  background: var(--input-background);
+  border-color: var(--primary-button);
 }
