@@ -1,11 +1,8 @@
-import GamePad from "./components/GamePad"
-import './App.css'
+import GamePad from './components/GamePad';
+import './styles/App.css';
 
 function App() {
-
-  return (
-   <GamePad/>
-  )
+  return <GamePad />;
 }
 
-export default App
+export default App;

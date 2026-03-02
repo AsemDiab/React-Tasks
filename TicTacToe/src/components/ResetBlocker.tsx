@@ -1,8 +1,11 @@
-import React from 'react'
-import logicManager from '../utils/LogicManager'
+import React from 'react';
 
-export default function ResetBlocker() {
+export default function ResetBlocker({ reset }: { reset: () => void }) {
   return (
-                <div id="blocker"><button id="resetButton" onClick={()=>logicManager.reset()}>Reset Game</button></div>
-  )
+    <div id="blocker">
+      <button id="resetButton" onClick={() => reset()}>
+        Reset Game
+      </button>
+    </div>
+  );
 }
