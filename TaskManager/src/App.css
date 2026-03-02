@@ -219,13 +219,14 @@ overflow-y: auto;
 }
 
 
-.done{
+p.done span:first-of-type{
     text-decoration: line-through;
 }
 
-.expandButton{
+span.expandButton{
     font-size: smaller;
     color: var(--primary-button);
     cursor: pointer;
     margin-left: 8px;
+    text-decoration: none;
 }

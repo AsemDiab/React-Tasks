@@ -1,10 +1,10 @@
 import { useState, type MouseEventHandler } from 'react'
-import taskManager, { type Task } from './utils/TaskManger'
 type TaskCardProp={
     index:number,
     status:boolean,
     content:string,
-    setTasks:(newValue:Task[])=>void
+    deleteTask: (index: number) => void,
+    toggleStatus:(index: number) => void
 }
 
 type ExpandButtonProp={
@@ -30,7 +30,7 @@ type ExpandButtonProp={
 }
     
 
-export default function TaskCard({index,status,content,setTasks}:TaskCardProp) {
+export default function TaskCard({index,status,content,deleteTask,toggleStatus}:TaskCardProp) {
 
     const [isExtended,setIsExtended]=useState<boolean>(false)
 
@@ -38,14 +38,11 @@ export default function TaskCard({index,status,content,setTasks}:TaskCardProp) {
   return (
     <li  className="TaskCard scalingHover">
           <input type="checkbox" name=""  id="" checked={status} onChange={()=>{
-            taskManager.toggleStatus(index);  
-            const updatedTasks = taskManager.getTasks()??[];
-            setTasks([...updatedTasks]);
-          }} /><p  className={status ? "done" : ""}>{contentGenerator(content,isExtended)} {content.length>20?<ExpandButton isExtended={isExtended} toggleExtended={()=>setIsExtended(prev=>!prev)} />:""} </p>
+            toggleStatus(index);  
+          }} /><p  className={status ? "done" : ""}><span>{contentGenerator(content,isExtended)}</span>{content.length>20?<ExpandButton isExtended={isExtended} toggleExtended={()=>setIsExtended(prev=>!prev)} />:""} </p>
           <button className="deleteButton" onClick={()=>{
-            taskManager.deleteTask(index);  
-            const updatedTasks = taskManager.getTasks()??[];
-            setTasks([...updatedTasks]);
+            deleteTask(index);  
+           
           }}></button> 
         </li>
   )
