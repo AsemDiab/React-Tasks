@@ -1,33 +1,32 @@
-import React, { useState } from 'react';
 import type { PlayerModalProp } from '../global/types';
 
 export default function PlayerModal({ currentName, save, close }: PlayerModalProp) {
-  const [name, setName] = useState(currentName);
+  function submitHandler(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    const name = formData.get('name');
+    if (name?.toString()?.trim()?.length) save(name.toString());
+    e.currentTarget.reset();
+    close();
+  }
   return (
-    <div className="playerForm">
+    <form onSubmit={submitHandler} className="playerForm">
       <label htmlFor="name"></label>
       <input
         type="text"
-        name=""
-        id=""
+        name="name"
+        id="name"
         className="name"
-        value={name}
-        onChange={(e) => setName(e.target.value)}
+        placeholder="new name"
+        defaultValue={currentName}
       />
       <div className="formButtons">
-        <button
-          className="saveButton"
-          onClick={() => {
-            save(name);
-            close();
-          }}
-        >
-          Save
-        </button>
+        <input className="saveButton" type="submit" value={'Save'} />
+
         <button className="cancelButton" onClick={() => close()}>
           Cancel
         </button>
       </div>
-    </div>
+    </form>
   );
 }

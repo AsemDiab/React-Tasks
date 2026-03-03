@@ -1,11 +1,14 @@
-import { useEffect, useState } from 'react';
-import Title from './Title';
+import { useState } from 'react';
 import GridBoard from './GridBoard';
 import ScoreBar from './ScoreBar';
 import type { GameStatus, Move } from '../global/types';
 
 export default function GamePad() {
-  const [board, setBoard] = useState<string[][]>([]);
+  const [board, setBoard] = useState<string[][]>([
+    ['', '', ''],
+    ['', '', ''],
+    ['', '', ''],
+  ]);
   const [gameState, setGameState] = useState<GameStatus>('playing');
   const [turns, setTurns] = useState(0);
   const [winningCells, setWinningCells] = useState<[number, number][]>([]);
@@ -23,16 +26,18 @@ export default function GamePad() {
   };
 
   const incrementTurn = () => {
-    setTurns((prev) => prev + 1);
-    if (turns === 9 && gameState === 'playing') {
-      setGameState('draw');
-    }
+    setTurns((prev) => {
+      const newTurns = prev + 1;
+      if (newTurns === 9 && gameState === 'playing') {
+        setGameState('draw');
+      }
+      return newTurns;
+    });
   };
 
   const checkWinner = (lastMove: Move, newBoard: string[][]): boolean => {
     const winCells: [number, number][] = [];
-    console.log(board);
-    console.log(lastMove);
+
     if (newBoard[lastMove.row].every((cell) => cell === lastMove.player)) {
       for (let colIndex = 0; colIndex < 3; colIndex++) winCells.push([lastMove.row, colIndex]);
       setWinningCells(winCells);
@@ -81,7 +86,6 @@ export default function GamePad() {
   };
 
   const makeMove = (row: number, col: number) => {
-    console.log(turns);
     if (gameState !== 'playing') return;
     if (board[row][col] !== '') return;
     const newBoard = structuredClone(board);
@@ -94,7 +98,6 @@ export default function GamePad() {
       player: turns % 2 ? 'O' : 'X',
     };
 
-    console.log(checkWinner(move, newBoard));
     if (checkWinner(move, newBoard)) {
       setGameState(turns % 2 ? 'O wins' : 'X wins');
       if (turns % 2) setScores({ ...scores, O: scores.O + 1 });
@@ -108,27 +111,14 @@ export default function GamePad() {
     }
   };
 
-  useEffect(() => {
-    function reset1() {
-      setBoard([
-        ['', '', ''],
-        ['', '', ''],
-        ['', '', ''],
-      ]);
-      setGameState('playing');
-      setWinningCells([]);
-      setTurns(0);
-    }
-    reset1();
-  }, []);
-
+  console.log('render');
   return (
     <div className="gamePad">
-      <Title title={gameState === 'playing' ? 'Tic Tac Toe' : gameState} />
+      <h1 id="padTitle">{gameState === 'playing' ? 'Tic Tac Toe' : gameState}</h1>
       <GridBoard
         board={board}
         gameState={gameState}
-        reset={() => reset()}
+        reset={reset}
         makeMove={makeMove}
         winningCells={winningCells}
       />

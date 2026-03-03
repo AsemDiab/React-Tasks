@@ -158,29 +158,6 @@ body {
   background: #16a34a;
 }
 
-#storke-line {
-  --left: 0;
-  --top: 0;
-  --width: 0;
-  --angle: 0deg;
-  position: absolute;
-  /* width: 80%; */
-  height: 10px;
-  background: #f8f8ff;
-  box-shadow:
-    0 0 10px #f5fffa,
-    inset 0 0 15px #f0fff0;
-
-  content: '';
-  z-index: 5;
-  display: flex;
-  border-radius: 5px;
-  left: var(--left);
-  top: var(--top);
-  width: var(--width);
-  transform: rotateZ(var(--angle));
-}
-
 .editButton {
   width: 18px;
   height: 18px;
@@ -218,7 +195,7 @@ body {
   left: 40%;
 }
 
-.playerForm input {
+.playerForm input:not(.saveButton) {
   padding: 10px;
   border: none;
   border-radius: 5px;

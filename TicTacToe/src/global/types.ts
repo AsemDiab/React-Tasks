@@ -20,7 +20,11 @@ export type PlayerModalProp = {
   close: () => void;
 };
 
-export type TitleProp = { title: string };
+export type PlayerCardProp = {
+  name: string;
+  score: number;
+  onEdit: () => void;
+};
 
 export type Move = {
   row: number;

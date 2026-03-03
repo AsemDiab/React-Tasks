@@ -1,4 +1,4 @@
-import ResetBlocker from './ResetBlocker';
+import { useCallback } from 'react';
 import Cell from './Cell';
 import type { GridBoardProp } from '../global/types';
 
@@ -9,15 +9,18 @@ export default function GridBoard({
   reset,
   winningCells,
 }: GridBoardProp) {
-  const isWinning = (row: number, col: number) => {
-    for (let i = 0; i < winningCells.length; i++)
-      if (winningCells[i][0] == row && winningCells[i][1] == col) return true;
-    return false;
-  };
+  const isWinning = useCallback((row: number, col: number) =>
+    winningCells.some(([r, c]) => r === row && c === col), [winningCells]);
 
   return (
     <div className="grid">
-      {gameState !== 'playing' && <ResetBlocker reset={() => reset()} />}
+      {gameState !== 'playing' && (
+        <div id="blocker">
+          <button id="resetButton" onClick={reset}>
+            Reset Game
+          </button>
+        </div>
+      )}
 
       {board.map((rowContent, rowIndex) => {
         return rowContent.map((cell, colIndex) => (
