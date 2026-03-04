@@ -1,0 +1,64 @@
+.GameContainer {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+}
+.GameBoard {
+  padding: 24px;
+  display: grid;
+
+  row-gap: 8px;
+  justify-content: space-evenly;
+  align-items: center;
+  background: url("./model.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  flex-grow: 1;
+  height: 90%;
+  grid-template-columns: repeat(4, 1fr);
+  justify-items: center;
+}
+
+.TitleContainer {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 50px;
+  background: transparent;
+}
+
+#resetButton {
+  padding: 12px 30px;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 40px;
+  border: none;
+  background: #4f46e5;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow:
+    0 0 10px #4f46e5,
+    0 0 20px #4f46e5;
+}
+
+#resetButton:hover {
+  box-shadow:
+    0 0 20px #4f46e5,
+    0 0 40px #4f46e5;
+  transform: scale(1.05);
+}
+
+.GameTitle {
+  padding: 16px;
+  width: fit-content;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-style: italic;
+  font-size: 48px;
+}
