@@ -6,6 +6,7 @@
   flex-direction: column;
   align-items: center;
   gap: 64px;
+  position: relative;
 }
 
 .board {
@@ -78,14 +79,14 @@
   backdrop-filter: blur(8px);
 }
 
-#resultBlocker {
+.Blocker {
   width: 100%;
   height: 100%;
   background: #1118275e;
   position: absolute;
   top: 0;
   left: 0;
-  display: none;
+  display: flex;
   z-index: 100;
   justify-content: center;
   align-items: center;
@@ -262,9 +263,12 @@ td {
 
 .inputField {
   width: fit-content;
+  display: flex;
+  gap: 10px;
+  align-items: center;
 }
 
-.inputField #username {
+.inputField .username {
   width: 256px;
   height: 32px;
   background: var(--background-card);
@@ -274,9 +278,10 @@ td {
   font-style: italic;
   font-weight: 700;
   color: var(--text-primary);
+  font-size: 24px;
 }
 
-#diffuctly {
+.difficulty {
   width: 96px;
   height: 32px;
   background: var(--background-card);
