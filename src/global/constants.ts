@@ -147,3 +147,9 @@ export const HARD = "hard";
 export const PRESTART = "preStart";
 export const STARTED = "started";
 export const FINISHED = "finished";
+
+export const LEADERBOARD_NAME = {
+  medium: "mediumLeaderboard",
+  hard: "hardLeaderboard",
+  easy: "easyLeaderboard",
+};

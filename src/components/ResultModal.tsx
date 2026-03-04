@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import replay from "../assets/replay.png";
 import type { ResultFormProp } from "../global/types";
 import type { DifficultyType } from "../global/types";
+import { LEADERBOARD_NAME } from "../global/constants";
 
 function buildLeaderBoard(
   difficulty: DifficultyType,
@@ -51,16 +52,10 @@ export default function ResultModal({
   useEffect(() => {
     if (!hasBuilt) setResult(buildLeaderBoard(difficulty, score, name));
     else
-      switch (difficulty) {
-        case "medium":
-          localStorage.setItem("mediumLeaderboard", JSON.stringify(result));
-          break;
-        case "hard":
-          localStorage.setItem("hardLeaderboard", JSON.stringify(result));
-          break;
-        default:
-          localStorage.setItem("easyLeaderboard", JSON.stringify(result));
-      }
+      localStorage.setItem(
+        LEADERBOARD_NAME[difficulty],
+        JSON.stringify(result),
+      );
     setHasBuilt(true);
   });
   return (
