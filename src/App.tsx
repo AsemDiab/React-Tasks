@@ -9,27 +9,13 @@ import {
   type QuizStateType,
   type AnswerState,
 } from "./global/types";
-import { shuffleArray } from "./common/ListUtils";
+import { shuffleQuestions } from "./common/QuestionUtils";
 import {
   easyQuestions,
   hardQuestions,
   mediumQuestions,
 } from "./global/constants";
 import Card from "./components/Card";
-function throttle(fn, delay) {
-  let isThr = false;
-
-  return function (...args) {
-    if (!isThr) {
-      fn.apply(this, args);
-      isThr = true;
-
-      setTimeout(() => {
-        isThr = false;
-      }, delay);
-    }
-  };
-}
 
 function App() {
   const [difficulty, setDifficulty] = useState<DifficultyType>("easy");
@@ -59,19 +45,18 @@ function App() {
     setQuizState("started");
     switch (difficulty) {
       case "easy":
-        setQuestions(shuffleArray(easyQuestions));
+        setQuestions(shuffleQuestions(easyQuestions));
         break;
       case "medium":
-        setQuestions(shuffleArray(mediumQuestions));
+        setQuestions(shuffleQuestions(mediumQuestions));
         break;
       case "hard":
-        setQuestions(shuffleArray(hardQuestions));
+        setQuestions(shuffleQuestions(hardQuestions));
         break;
     }
     setCurrentQuestion(0);
     setCardsState(["", "", "", ""]);
   }
-  const Throtted = throttle(checkAnswer, 2000);
 
   function checkAnswer(index: number) {
     if (wait) return;
