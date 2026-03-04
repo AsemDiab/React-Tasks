@@ -1,8 +1,6 @@
 import "./styles/App.css";
-import StartModal from "./components/startModal";
 import ResultModal from "./components/ResultModal";
-import Blocker from "./components/blocker";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   type Question,
   type DifficultyType,
@@ -11,27 +9,27 @@ import {
 } from "./global/types";
 import { formatTime, shuffleQuestions } from "./common/Utils";
 import {
-  easyQuestions,
-  hardQuestions,
-  mediumQuestions,
+  EASY,
+  FINISHED,
+  PRESTART,
+  QUESTIONS,
+  STARTED,
 } from "./global/constants";
 import Card from "./components/Card";
+import StartModal from "./components/StartModal";
 
 function App() {
-  const [difficulty, setDifficulty] = useState<DifficultyType>("easy");
+  const [difficulty, setDifficulty] = useState<DifficultyType>(EASY);
   const [userName, setUserName] = useState<string>("");
-  const [quizState, setQuizState] = useState<QuizStateType>("preStart");
+  const [quizState, setQuizState] = useState<QuizStateType>(PRESTART);
   const [score, setScore] = useState<number>(0);
   const [questions, setQuestions] = useState<Question[]>([]);
   const [currentQuestion, setCurrentQuestion] = useState<number>(0);
   const [cardsState, setCardsState] = useState<AnswerState[]>(["", "", "", ""]);
   const [timeLeft, setTimeLeft] = useState(10);
-  const [wait, setWait] = useState<boolean>(false);
 
   function reset() {
-    setDifficulty("easy");
-    setUserName("");
-    setQuizState("preStart");
+    setQuizState(PRESTART);
     setScore(0);
     setCurrentQuestion(0);
     setTimeLeft(10);
@@ -42,67 +40,55 @@ function App() {
     const { name, difficulty } = data;
     setDifficulty(difficulty);
     setUserName(name);
-    setQuizState("started");
-    switch (difficulty) {
-      case "easy":
-        setQuestions(shuffleQuestions(easyQuestions));
-        break;
-      case "medium":
-        setQuestions(shuffleQuestions(mediumQuestions));
-        break;
-      case "hard":
-        setQuestions(shuffleQuestions(hardQuestions));
-        break;
-    }
+    setQuizState(STARTED);
+
+    setQuestions(shuffleQuestions(QUESTIONS[difficulty]));
+
     setCurrentQuestion(0);
     setCardsState(["", "", "", ""]);
   }
 
   function checkAnswer(index: number) {
-    if (wait) return;
-
-    setWait(true);
     const question = questions[currentQuestion];
     const correct = question.correctAnswer === index;
     if (correct) setScore((prev) => prev + 1);
 
+    setIsTimerPaused(true);
     if (index > -1 && index < 4) {
       const state: AnswerState[] = ["", "", "", ""];
       state[index] = "wrong";
       state[question.correctAnswer] = "correct";
       setCardsState(state);
       setTimeout(() => {
-        if (currentQuestion == questions.length - 1) setQuizState("finished");
+        if (currentQuestion == questions.length - 1) setQuizState(FINISHED);
         else setCurrentQuestion((prev) => prev + 1);
 
-        setWait(false);
         setCardsState(["", "", "", ""]);
+        setIsTimerPaused(false);
       }, 2000);
     } else {
-      setTimeout(() => {
-        setCurrentQuestion((prev) => {
-          if (prev == questions.length - 1) {
-            setQuizState("finished");
-            return prev;
-          }
-          setWait(false);
-          return prev + 1;
-        });
-      }, 0);
+      setCurrentQuestion((prev) => {
+        if (prev == questions.length - 1) {
+          setQuizState(FINISHED);
+          return prev;
+        }
+        return prev + 1;
+      });
+      setIsTimerPaused(false);
     }
   }
 
   //timer
+  const [isTimerPaused, setIsTimerPaused] = useState(false);
+
   useEffect(() => {
     let interval: number;
-    if (wait) return;
     function setTime() {
       setTimeLeft(10);
     }
     setTime();
-    if (quizState === "started")
+    if (quizState === STARTED && !isTimerPaused)
       interval = setInterval(() => {
-        if (wait) return;
         setTimeLeft((prev) => {
           if (prev === 1) {
             clearInterval(interval);
@@ -114,17 +100,15 @@ function App() {
       }, 1000);
 
     return () => clearInterval(interval);
-  }, [currentQuestion, quizState, wait]);
+  }, [currentQuestion, quizState, isTimerPaused]);
 
   return (
     <div className="app">
-      {quizState === "preStart" && (
-        <Blocker>
-          <StartModal onStart={onStart} />
-        </Blocker>
+      {quizState === PRESTART && (
+        <StartModal onStart={onStart} username={userName} />
       )}
 
-      {quizState === "started" && currentQuestion < questions.length && (
+      {quizState === STARTED && currentQuestion < questions.length && (
         <>
           <div className="header">
             <div className="title">Quiz App</div>
@@ -142,6 +126,7 @@ function App() {
                   onClick={() => checkAnswer(index)}
                   state={cardsState[index]}
                   key={`answer-${index}`}
+                  disabled={cardsState.includes("correct")}
                 />
               ))}
             </div>
@@ -149,16 +134,14 @@ function App() {
         </>
       )}
 
-      {quizState === "finished" && (
-        <Blocker>
-          <ResultModal
-            name={userName}
-            score={score / questions.length}
-            difficulty={difficulty}
-            onReplay={reset}
-            totalQuestion={questions.length}
-          />
-        </Blocker>
+      {quizState === FINISHED && (
+        <ResultModal
+          name={userName}
+          score={score / questions.length}
+          difficulty={difficulty}
+          onReplay={reset}
+          totalQuestion={questions.length}
+        />
       )}
     </div>
   );

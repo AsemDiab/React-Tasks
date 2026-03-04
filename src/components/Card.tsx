@@ -1,10 +1,14 @@
 import React from "react";
 import type { CardProp } from "../global/types";
 
-export default function Card({ content, onClick, state }: CardProp) {
+export default function Card({ content, onClick, state, disabled }: CardProp) {
   return (
-    <div className={`answerCard ${state}`} onClick={onClick}>
+    <button
+      disabled={disabled}
+      className={`answerCard ${state}`}
+      onClick={onClick}
+    >
       {content}
-    </div>
+    </button>
   );
 }

@@ -133,3 +133,17 @@ export const hardQuestions: Question[] = [
     correctAnswer: 1,
   },
 ];
+
+export const QUESTIONS = {
+  easy: easyQuestions,
+  medium: mediumQuestions,
+  hard: hardQuestions,
+};
+
+export const EASY = "easy";
+export const MEDIUM = "medium";
+export const HARD = "hard";
+
+export const PRESTART = "preStart";
+export const STARTED = "started";
+export const FINISHED = "finished";

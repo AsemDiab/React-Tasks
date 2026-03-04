@@ -4,6 +4,7 @@ export type BlockerProps = {
 
 export type StartModalProp = {
   onStart: (data: { difficulty: DifficultyType; name: string }) => void;
+  username: string;
 };
 export type DifficultyType = "easy" | "medium" | "hard";
 export type QuizStateType = "preStart" | "started" | "finished";
@@ -17,6 +18,7 @@ export type CardProp = {
   content: string;
   onClick: () => void;
   state: AnswerState;
+  disabled: boolean;
 };
 
 export type AnswerState = "correct" | "" | "wrong";

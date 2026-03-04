@@ -49,8 +49,8 @@ export default function ResultModal({
   const [result, setResult] = useState<{ name: string; score: number }[]>([]);
   const [hasBuilt, setHasBuilt] = useState(false);
   useEffect(() => {
-    setResult(buildLeaderBoard(difficulty, score, name));
-    return () => {
+    if (!hasBuilt) setResult(buildLeaderBoard(difficulty, score, name));
+    else
       switch (difficulty) {
         case "medium":
           localStorage.setItem("mediumLeaderboard", JSON.stringify(result));
@@ -61,8 +61,8 @@ export default function ResultModal({
         default:
           localStorage.setItem("easyLeaderboard", JSON.stringify(result));
       }
-    };
-  }, []);
+    setHasBuilt(true);
+  });
   return (
     <div className="modal resultForm">
       <div className="result">
