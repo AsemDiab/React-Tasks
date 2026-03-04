@@ -16,20 +16,41 @@ import {
   mediumQuestions,
 } from "./global/constants";
 import Card from "./components/Card";
-import { Timer } from "./common/Timer";
+function throttle(fn, delay) {
+  let isThr = false;
+
+  return function (...args) {
+    if (!isThr) {
+      fn.apply(this, args);
+      isThr = true;
+
+      setTimeout(() => {
+        isThr = false;
+      }, delay);
+    }
+  };
+}
+
 function App() {
   const [difficulty, setDifficulty] = useState<DifficultyType>("easy");
   const [userName, setUserName] = useState<string>("");
   const [quizState, setQuizState] = useState<QuizStateType>("preStart");
   const [score, setScore] = useState<number>(0);
-  const [time, setTime] = useState<string>("00:00");
-
   const [questions, setQuestions] = useState<Question[]>([]);
   const [currentQuestion, setCurrentQuestion] = useState<number>(0);
-  const renderCount = useRef(0);
-  const timerRef = useRef<Timer>(null);
-
   const [cardsState, setCardsState] = useState<AnswerState[]>(["", "", "", ""]);
+  const [timeLeft, setTimeLeft] = useState(10);
+  const [wait, setWait] = useState<boolean>(false);
+
+  function reset() {
+    setDifficulty("easy");
+    setUserName("");
+    setQuizState("preStart");
+    setScore(0);
+    setCurrentQuestion(0);
+    setTimeLeft(10);
+    setCardsState(["", "", "", ""]);
+  }
 
   function onStart(data: { difficulty: DifficultyType; name: string }) {
     const { name, difficulty } = data;
@@ -50,12 +71,15 @@ function App() {
     setCurrentQuestion(0);
     setCardsState(["", "", "", ""]);
   }
+  const Throtted = throttle(checkAnswer, 2000);
 
   function checkAnswer(index: number) {
+    if (wait) return;
+
+    setWait(true);
     const question = questions[currentQuestion];
     const correct = question.correctAnswer === index;
     if (correct) setScore((prev) => prev + 1);
-    timerRef.current?.stopTimer();
 
     if (index > -1 && index < 4) {
       const state: AnswerState[] = ["", "", "", ""];
@@ -63,13 +87,12 @@ function App() {
       state[question.correctAnswer] = "correct";
       setCardsState(state);
       setTimeout(() => {
-        timerRef.current.reset();
         if (currentQuestion == questions.length - 1) setQuizState("finished");
         else setCurrentQuestion((prev) => prev + 1);
         console.log(
           `current Question: ${currentQuestion}  , state ${quizState}`,
         );
-
+        setWait(false);
         setCardsState(["", "", "", ""]);
       }, 2000);
     } else {
@@ -90,23 +113,22 @@ function App() {
   }
 
   useEffect(() => {
-    console.log(renderCount.current++);
-  });
-
-  useEffect(() => {
+    let interval: number;
+    (() => setTimeLeft(10))();
     if (quizState === "started")
-      timerRef.current = new Timer(
-        10,
-        (newTime: string) => setTime(newTime),
-        () => {
-          checkAnswer(-1);
-        },
-      );
-    else if (quizState === "finished") {
-      timerRef.current.stopTimer();
-      timerRef.current.freezeTimer = true;
-    }
-  }, [quizState]);
+      interval = setInterval(() => {
+        setTimeLeft((prev) => {
+          if (prev === 1) {
+            clearInterval(interval);
+            checkAnswer(-1);
+            return 10;
+          }
+          return prev - 1;
+        });
+      }, 1000);
+
+    return () => clearInterval(interval);
+  }, [currentQuestion, quizState]);
 
   return (
     <div className="app">
@@ -120,7 +142,12 @@ function App() {
         <>
           <div className="header">
             <div className="title">Quiz App</div>
-            <div id="timer">{time}</div>
+            <div id="timer">{`${Math.floor(timeLeft / 60)
+              .toString()
+              .padStart(
+                2,
+                "0",
+              )}:${(timeLeft % 60).toString().padStart(2, "0")}`}</div>
           </div>
           <div className="board">
             <div className="question">
@@ -131,7 +158,7 @@ function App() {
               {questions[currentQuestion].answers.map((answer, index) => (
                 <Card
                   content={answer}
-                  onClick={() => checkAnswer(index)}
+                  onClick={() => Throtted(index)}
                   state={cardsState[index]}
                   key={`answer-${index}`}
                 />
@@ -143,8 +170,13 @@ function App() {
 
       {quizState === "finished" && (
         <Blocker>
-          {score}
-          <ResultModal />
+          <ResultModal
+            name={userName}
+            score={score / questions.length}
+            difficulty={difficulty}
+            onReplay={reset}
+            totalQuestion={questions.length}
+          />
         </Blocker>
       )}
     </div>

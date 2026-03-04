@@ -216,22 +216,6 @@ td {
   align-items: center;
   gap: 5px;
 }
-/* .replayButton{
-    width: 100%;
-    max-width:200px;
-    padding: 8px;
-    background: var(--primary);
-    transition-duration: 200ms;
-    color:var(--text-light);
-    font-weight: bold;
-    border: none;
-    border-radius: 24px;
-    font-size: 20px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 5px;
-} */
 
 .replayButton img {
   width: 20px;

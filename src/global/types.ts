@@ -20,3 +20,11 @@ export type CardProp = {
 };
 
 export type AnswerState = "correct" | "" | "wrong";
+
+export type ResultFormProp = {
+  name: string;
+  score: number;
+  totalQuestion: number;
+  difficulty: DifficultyType;
+  onReplay: () => void;
+};

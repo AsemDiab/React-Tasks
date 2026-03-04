@@ -29,3 +29,5 @@ export function flatten<T>(matrix: T[][]): T[] {
   matrix.map((rowContent) => rowContent.map((item) => list.push(item)));
   return list;
 }
+
+
