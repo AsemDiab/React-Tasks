@@ -9,7 +9,7 @@ import {
   type QuizStateType,
   type AnswerState,
 } from "./global/types";
-import { shuffleQuestions } from "./common/QuestionUtils";
+import { formatTime, shuffleQuestions } from "./common/Utils";
 import {
   easyQuestions,
   hardQuestions,
@@ -74,9 +74,7 @@ function App() {
       setTimeout(() => {
         if (currentQuestion == questions.length - 1) setQuizState("finished");
         else setCurrentQuestion((prev) => prev + 1);
-        console.log(
-          `current Question: ${currentQuestion}  , state ${quizState}`,
-        );
+
         setWait(false);
         setCardsState(["", "", "", ""]);
       }, 2000);
@@ -87,21 +85,24 @@ function App() {
             setQuizState("finished");
             return prev;
           }
+          setWait(false);
           return prev + 1;
         });
-
-        console.log(
-          `current Question: ${currentQuestion}  , state ${quizState}`,
-        );
       }, 0);
     }
   }
 
+  //timer
   useEffect(() => {
     let interval: number;
-    (() => setTimeLeft(10))();
+    if (wait) return;
+    function setTime() {
+      setTimeLeft(10);
+    }
+    setTime();
     if (quizState === "started")
       interval = setInterval(() => {
+        if (wait) return;
         setTimeLeft((prev) => {
           if (prev === 1) {
             clearInterval(interval);
@@ -113,7 +114,7 @@ function App() {
       }, 1000);
 
     return () => clearInterval(interval);
-  }, [currentQuestion, quizState]);
+  }, [currentQuestion, quizState, wait]);
 
   return (
     <div className="app">
@@ -127,12 +128,7 @@ function App() {
         <>
           <div className="header">
             <div className="title">Quiz App</div>
-            <div id="timer">{`${Math.floor(timeLeft / 60)
-              .toString()
-              .padStart(
-                2,
-                "0",
-              )}:${(timeLeft % 60).toString().padStart(2, "0")}`}</div>
+            <div id="timer">{formatTime(timeLeft)}</div>
           </div>
           <div className="board">
             <div className="question">
@@ -143,7 +139,7 @@ function App() {
               {questions[currentQuestion].answers.map((answer, index) => (
                 <Card
                   content={answer}
-                  onClick={() => Throtted(index)}
+                  onClick={() => checkAnswer(index)}
                   state={cardsState[index]}
                   key={`answer-${index}`}
                 />

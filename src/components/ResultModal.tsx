@@ -63,7 +63,6 @@ export default function ResultModal({
       }
     };
   }, []);
-  console.log(result);
   return (
     <div className="modal resultForm">
       <div className="result">
